@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ArcadeHub - Premium Multi-Game Arcade</title>
+    <meta name="description" content="ArcadeHub is a premium browser arcade with Snake, Tic Tac Toe, Memory Card, Rock Paper Scissors, 2048, local leaderboards, achievements, and offline support.">
+    <meta name="theme-color" content="#F3F6FB">
+    <meta property="og:title" content="ArcadeHub - Play. Compete. Win.">
+    <meta property="og:description" content="A polished multi-game arcade built with HTML, CSS, and vanilla JavaScript.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%232563EB'/%3E%3Cpath d='M35 76c-10 0-18-8-18-18s8-18 18-18h58c10 0 18 8 18 18s-8 18-18 18c-7 0-12-3-16-8H51c-4 5-9 8-16 8Z' fill='white'/%3E%3Cpath d='M38 52v16M30 60h16M84 54h.1M96 64h.1' stroke='%232563EB' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ArcadeHub",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "description": "A premium multi-game browser arcade with five classic games, local leaderboards, achievements, and offline support."
+      }
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=2">
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript">ArcadeHub needs JavaScript enabled to run the games.</div>
+    </noscript>
+
+    <div class="loader" id="loader" aria-label="Loading ArcadeHub">
+      <div class="loader-card">
+        <div class="controller-mark" aria-hidden="true">
+          <span class="pad-horizontal"></span>
+          <span class="pad-vertical"></span>
+          <span class="button-a"></span>
+          <span class="button-b"></span>
+        </div>
+        <p class="loader-title">ArcadeHub</p>
+        <div class="loading-bar"><span></span></div>
+      </div>
+    </div>
+
+    <div class="page-wipe" id="page-wipe" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="mouse-glow" id="mouse-glow" aria-hidden="true"></div>
+    <canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+    <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-mesh" aria-hidden="true"></div>
+    <div class="wave-layer" aria-hidden="true"></div>
+
+    <header class="site-header glass-panel" id="site-header">
+      <a class="brand magnetic" href="#home" aria-label="ArcadeHub home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span>
+        </span>
+        <span>ArcadeHub</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#home" data-route="#home">Home</a>
+        <a href="#games" data-route="#games">Games</a>
+        <a href="#leaderboard" data-route="#leaderboard">Leaderboard</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button magnetic" type="button" data-action="random-game" aria-label="Play a random game">
+          <span aria-hidden="true">?</span>
+        </button>
+        <button class="icon-button magnetic" type="button" data-action="theme" aria-label="Toggle dark mode">
+          <span aria-hidden="true" id="theme-icon">D</span>
+        </button>
+        <button class="icon-button magnetic" type="button" data-action="settings" aria-label="Open settings">
+          <span aria-hidden="true">S</span>
+        </button>
+        <button class="menu-button magnetic" type="button" data-action="menu" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app">
+      <section class="view is-active" id="home-view" aria-label="ArcadeHub home">
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">Premium browser arcade</p>
+            <h1 aria-label="Play. Compete. Win.">
+              <span class="stagger-word">Play.</span>
+              <span class="stagger-word">Compete.</span>
+              <span class="stagger-word">Win.</span>
+            </h1>
+            <p class="hero-lede reveal">Five classic games, polished motion, local achievements, and a smooth dashboard built for quick sessions and real score chasing.</p>
+            <div class="hero-actions reveal">
+              <a class="button primary magnetic" href="#games" data-route="#games">Explore Games</a>
+              <button class="button secondary magnetic" type="button" data-action="random-game">Random Game</button>
+            </div>
+          </div>
+
+          <div class="hero-scene" aria-hidden="true">
+            <div class="hero-controller float-soft">
+              <div class="controller-body">
+                <span class="controller-pad h"></span>
+                <span class="controller-pad v"></span>
+                <span class="controller-button one"></span>
+                <span class="controller-button two"></span>
+                <span class="controller-stick left"></span>
+                <span class="controller-stick right"></span>
+              </div>
+              <div class="controller-shadow"></div>
+            </div>
+            <div class="score-chip chip-one">Snake +120</div>
+            <div class="score-chip chip-two">2048 tile</div>
+            <div class="score-chip chip-three">Memory x8</div>
+            <div class="rotating-circle circle-one"></div>
+            <div class="rotating-circle circle-two"></div>
+            <div class="floating-icon icon-one">XO</div>
+            <div class="floating-icon icon-two">RPS</div>
+            <div class="floating-icon icon-three">2048</div>
+          </div>
+        </section>
+
+        <section class="section featured-section" id="games">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Featured games</p>
+            <h2>Pick your arena.</h2>
+            <p>Large tactile cards, quick restarts, saved bests, and transitions that keep every launch feeling premium.</p>
+          </div>
+          <div class="game-grid" id="game-grid"></div>
+        </section>
+
+        <section class="section stats-section">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Dashboard</p>
+            <h2>Your arcade pulse.</h2>
+          </div>
+          <div class="stats-grid" id="stats-grid"></div>
+        </section>
+
+        <section class="section split-section">
+          <div class="achievement-showcase reveal">
+            <div class="section-heading compact">
+              <p class="eyebrow">Achievements</p>
+              <h2>Badges worth chasing.</h2>
+            </div>
+            <div class="achievement-list" id="achievement-list"></div>
+          </div>
+          <div class="leaderboard-preview reveal">
+            <div class="section-heading compact">
+              <p class="eyebrow">Leaderboard</p>
+              <h2>Local legends.</h2>
+            </div>
+            <div class="leaderboard-list" id="leaderboard-preview"></div>
+            <a class="button text-link magnetic" href="#leaderboard" data-route="#leaderboard">View full board</a>
+          </div>
+        </section>
+
+        <section class="section daily-section">
+          <div class="daily-card glass-panel reveal">
+            <div>
+              <p class="eyebrow">Daily challenge</p>
+              <h2 id="daily-title">Today belongs to Snake.</h2>
+              <p id="daily-copy">Beat a focused target and unlock a fresh badge trail.</p>
+            </div>
+            <div class="daily-progress">
+              <span id="daily-percent">0%</span>
+              <div class="progress-track"><span id="daily-progress-bar"></span></div>
+            </div>
+            <button class="button primary magnetic" type="button" data-action="daily-game">Play Challenge</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="game-view" aria-label="Game">
+        <div class="game-shell">
+          <a class="back-link magnetic" href="#games" data-route="#games">Back to games</a>
+          <div class="game-header">
+            <div>
+              <p class="eyebrow" id="game-kicker">Now playing</p>
+              <h2 id="game-title">Game</h2>
+              <p id="game-description">Choose a game to begin.</p>
+            </div>
+            <div class="game-actions" aria-label="Game controls">
+              <button class="control-button magnetic" type="button" id="restart-game">Restart</button>
+              <button class="control-button magnetic" type="button" id="pause-game">Pause</button>
+              <button class="control-button magnetic" type="button" id="sound-game">Sound</button>
+              <button class="control-button magnetic" type="button" id="fullscreen-game">Fullscreen</button>
+              <button class="control-button magnetic" type="button" id="instructions-game">Help</button>
+            </div>
+          </div>
+
+          <div class="game-layout">
+            <section class="game-panel glass-panel" id="game-panel" aria-live="polite">
+              <div class="game-status">
+                <div>
+                  <span>Score</span>
+                  <strong id="current-score">0</strong>
+                </div>
+                <div>
+                  <span>Best</span>
+                  <strong id="best-score">0</strong>
+                </div>
+                <div>
+                  <span>Timer</span>
+                  <strong id="game-timer">00:00</strong>
+                </div>
+              </div>
+              <div class="game-mount" id="game-mount"></div>
+              <div class="pause-overlay" id="pause-overlay" hidden>
+                <strong>Paused</strong>
+                <span>Press P to resume</span>
+              </div>
+            </section>
+
+            <aside class="game-sidebar">
+              <div class="side-panel glass-panel">
+                <p class="eyebrow">Session</p>
+                <h3 id="session-title">Ready?</h3>
+                <p id="session-copy">Use the controls, keyboard shortcuts, or touch gestures depending on the game.</p>
+              </div>
+              <div class="side-panel glass-panel">
+                <p class="eyebrow">Shortcut keys</p>
+                <div class="shortcut-grid">
+                  <span>R</span><p>Restart</p>
+                  <span>P</span><p>Pause</p>
+                  <span>M</span><p>Sound</p>
+                  <span>F</span><p>Fullscreen</p>
+                </div>
+              </div>
+              <div class="side-panel glass-panel">
+                <p class="eyebrow">Recent scores</p>
+                <div class="mini-leaderboard" id="game-mini-leaderboard"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="leaderboard-view" aria-label="Leaderboard">
+        <div class="page-section">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Leaderboard</p>
+            <h2>Every local victory, ranked.</h2>
+            <p>Scores are stored privately in this browser using LocalStorage.</p>
+          </div>
+          <div class="leaderboard-toolbar glass-panel reveal">
+            <label for="leaderboard-filter">Filter</label>
+            <select id="leaderboard-filter">
+              <option value="all">All games</option>
+            </select>
+            <button class="button secondary magnetic" type="button" data-action="clear-leaderboard">Clear Scores</button>
+          </div>
+          <div class="leaderboard-board glass-panel reveal" id="leaderboard-board"></div>
+        </div>
+      </section>
+
+      <section class="view" id="not-found-view" aria-label="Page not found">
+        <div class="not-found">
+          <p class="eyebrow">404</p>
+          <h1>That portal missed the arcade.</h1>
+          <p>The page you tried to open is not available, but the games are ready.</p>
+          <a class="button primary magnetic" href="#home" data-route="#home">Return Home</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>ArcadeHub</strong>
+        <p>Premium browser games, saved locally.</p>
+      </div>
+      <nav aria-label="Social links">
+        <a href="#home" data-route="#home">Home</a>
+        <a href="#games" data-route="#games">Games</a>
+        <a href="#leaderboard" data-route="#leaderboard">Scores</a>
+      </nav>
+    </footer>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close magnetic" type="button" id="modal-close" aria-label="Close modal">x</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <template id="stat-template">
+      <article class="stat-card glass-panel reveal">
+        <span class="stat-icon"></span>
+        <p></p>
+        <strong></strong>
+        <div class="progress-track"><span></span></div>
+      </article>
+    </template>
+
+    <script src="js/bundle.js?v=3" defer></script>
+  </body>
+</html>

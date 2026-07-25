@@ -1,0 +1,11 @@
+{
+  "name": "ArcadeHub",
+  "short_name": "ArcadeHub",
+  "description": "A premium multi-game arcade built with HTML, CSS, and vanilla JavaScript.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F6FB",
+  "theme_color": "#2563EB",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}
